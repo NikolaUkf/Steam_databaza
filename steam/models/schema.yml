@@ -8,6 +8,7 @@ models:
         data_tests:
           - not_null
           - unique
+
   - name: dim_user
     description: Dimenzia pouzivatelov (SCD 1)
     columns:
@@ -15,6 +16,7 @@ models:
         data_tests:
           - not_null
           - unique
+
   - name: dim_date
     description: Datumova dimenzia (SCD 0)
     columns:
@@ -22,6 +24,7 @@ models:
         data_tests:
           - not_null
           - unique
+
   - name: dim_platform
     description: Dimenzia platforiem (SCD 0)
     columns:
@@ -29,8 +32,9 @@ models:
         data_tests:
           - not_null
           - unique
+
   - name: fact_recommendations
-    description: Faktova tabulka recenzii
+    description: Faktova tabulka recenzii (microbatch po mesiacoch)
     columns:
       - name: review_id
         data_tests:
@@ -67,6 +71,41 @@ models:
       - name: is_recommended
         data_tests:
           - not_null
+
+  - name: fact_recommendations_enriched
+    description: Faktova tabulka obohatena o window funkcie
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+          - unique
       - name: user_review_number
         data_tests:
           - not_null
+      - name: running_recommend_ratio
+        data_tests:
+          - not_null
+
+      - name: rpt_game_summary
+    description: Suhrn recenzii po hrach
+    columns:
+      - name: game_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: rpt_monthly_reviews
+    description: Pocet recenzii a podiel odporucani po mesiacoch
+    columns:
+      - name: review_month
+        data_tests:
+          - not_null
+          - unique
+
+  - name: rpt_price_category
+    description: Statistiky podla cenovej kategorie
+    columns:
+      - name: price_category
+        data_tests:
+          - not_null
+          - unique

@@ -1,4 +1,4 @@
--- Pretypovanie, cistenie textu a deduplikacia hier
+{{ config(event_time='release_date') }}
 with source as (
     select * from {{ source('bronze', 'games') }}
 ),

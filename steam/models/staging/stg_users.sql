@@ -1,4 +1,4 @@
--- Pretypovanie a deduplikacia pouzivatelov
+
 with typed as (
     select
         user_id::bigint              as user_id,

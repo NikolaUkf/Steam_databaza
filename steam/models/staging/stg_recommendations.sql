@@ -1,4 +1,4 @@
--- Pretypovanie a deduplikacia recenzii
+{{ config(materialized='table', event_time='review_date') }}
 with typed as (
     select
         review_id::bigint            as review_id,
